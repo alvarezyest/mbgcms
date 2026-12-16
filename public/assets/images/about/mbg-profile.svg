@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 500" role="img" aria-labelledby="mbgProfileTitle mbgProfileDesc">
+  <title id="mbgProfileTitle">Ilustrasi PT Maqom Balada Genta</title>
+  <desc id="mbgProfileDesc">Genta (lonceng) digital yang memancarkan gelombang resonansi di atas landasan kokoh, terhubung ke tiga pilar layanan: software, konsultasi IT, dan pengadaan perangkat kantor.</desc>
+  <defs>
+    <linearGradient id="pfBrand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2dd4bf"/>
+      <stop offset=".55" stop-color="#0d9488"/>
+      <stop offset="1" stop-color="#16a34a"/>
+    </linearGradient>
+    <linearGradient id="pfBell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5eead4"/>
+      <stop offset=".5" stop-color="#14b8a6"/>
+      <stop offset="1" stop-color="#0f766e"/>
+    </linearGradient>
+    <linearGradient id="pfBellShine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".35" stop-color="#fff" stop-opacity=".45"/>
+      <stop offset=".6" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="pfBase" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e293b"/>
+      <stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="pfBaseTop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#134e4a"/>
+      <stop offset=".5" stop-color="#0f766e"/>
+      <stop offset="1" stop-color="#14532d"/>
+    </linearGradient>
+    <radialGradient id="pfGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#2dd4bf" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="pfDots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.3" fill="#0d9488" fill-opacity=".18"/>
+    </pattern>
+    <filter id="pfShadow" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#0f172a" flood-opacity=".18"/>
+    </filter>
+  </defs>
+
+  <!-- latar -->
+  <rect x="10" y="10" width="540" height="480" rx="36" fill="url(#pfDots)"/>
+  <circle cx="280" cy="210" r="200" fill="url(#pfGlow)"/>
+
+  <!-- gelombang resonansi genta -->
+  <g fill="none" stroke="url(#pfBrand)" stroke-linecap="round">
+    <path d="M150 120 A150 150 0 0 1 410 120" stroke-width="2.5" stroke-opacity=".55"/>
+    <path d="M118 150 A185 185 0 0 1 442 150" stroke-width="2" stroke-opacity=".35" stroke-dasharray="2 10"/>
+    <path d="M88 186 A220 220 0 0 1 472 186" stroke-width="1.6" stroke-opacity=".25"/>
+  </g>
+
+  <!-- jalur sirkuit ke tiga pilar -->
+  <g fill="none" stroke="#0d9488" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".7">
+    <path d="M232 232 H170 V300 H120"/>
+    <path d="M328 232 H390 V300 H440"/>
+    <path d="M280 300 V350"/>
+  </g>
+  <g fill="#fff" stroke="#0d9488" stroke-width="2.5">
+    <circle cx="170" cy="232" r="5"/>
+    <circle cx="390" cy="232" r="5"/>
+    <circle cx="280" cy="326" r="5"/>
+  </g>
+
+  <!-- genta (lonceng) -->
+  <g filter="url(#pfShadow)">
+    <rect x="268" y="74" width="24" height="18" rx="6" fill="#0f766e"/>
+    <circle cx="280" cy="72" r="12" fill="none" stroke="#0f766e" stroke-width="6"/>
+    <path d="M280 90 C232 90 214 128 212 176 C210 214 204 238 186 256 Q182 262 190 264 H370 Q378 262 374 256 C356 238 350 214 348 176 C346 128 328 90 280 90 Z" fill="url(#pfBell)"/>
+    <path d="M280 90 C232 90 214 128 212 176 C210 214 204 238 186 256 Q182 262 190 264 H370 Q378 262 374 256 C356 238 350 214 348 176 C346 128 328 90 280 90 Z" fill="url(#pfBellShine)"/>
+    <rect x="184" y="258" width="192" height="14" rx="7" fill="#0f766e"/>
+    <circle cx="280" cy="290" r="14" fill="#0f766e"/>
+    <circle cx="276" cy="286" r="4" fill="#5eead4"/>
+  </g>
+  <!-- monogram M pada genta -->
+  <path d="M252 214 V168 L280 196 L308 168 V214" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="280" cy="150" r="7" fill="#a7f3d0"/>
+
+  <!-- maqom: landasan bertingkat -->
+  <g>
+    <path d="M110 414 L280 372 L450 414 L280 456 Z" fill="#ccfbf1" />
+    <path d="M110 414 V426 L280 468 V456 Z" fill="#99f6e4" />
+    <path d="M450 414 V426 L280 468 V456 Z" fill="#5eead4" />
+    <path d="M150 372 L280 340 L410 372 L280 404 Z" fill="url(#pfBaseTop)"/>
+    <path d="M150 372 V392 L280 424 V404 Z" fill="#134e4a"/>
+    <path d="M410 372 V392 L280 424 V404 Z" fill="url(#pfBase)"/>
+    <path d="M196 372 L280 351 L364 372 L280 393 Z" fill="none" stroke="#5eead4" stroke-opacity=".6" stroke-width="1.5" stroke-dasharray="4 6"/>
+  </g>
+
+  <!-- pilar 1: software -->
+  <g filter="url(#pfShadow)">
+    <rect x="34" y="262" width="96" height="78" rx="18" fill="#fff"/>
+    <rect x="34" y="262" width="96" height="78" rx="18" fill="none" stroke="#99f6e4" stroke-width="2"/>
+    <path d="M66 288 L54 300 L66 312 M98 288 L110 300 L98 312 M88 284 L76 316" fill="none" stroke="#0d9488" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="52" y="324" width="60" height="5" rx="2.5" fill="#ccfbf1"/>
+  </g>
+
+  <!-- pilar 2: konsultasi -->
+  <g filter="url(#pfShadow)">
+    <rect x="430" y="262" width="96" height="78" rx="18" fill="#fff"/>
+    <rect x="430" y="262" width="96" height="78" rx="18" fill="none" stroke="#bbf7d0" stroke-width="2"/>
+    <rect x="452" y="300" width="10" height="20" rx="3" fill="#86efac"/>
+    <rect x="468" y="290" width="10" height="30" rx="3" fill="#4ade80"/>
+    <rect x="484" y="280" width="10" height="40" rx="3" fill="#16a34a"/>
+    <path d="M450 296 L472 280 L486 288 L506 272" fill="none" stroke="#0d9488" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="506" cy="272" r="4.5" fill="#0d9488"/>
+    <rect x="448" y="324" width="60" height="5" rx="2.5" fill="#dcfce7"/>
+  </g>
+
+  <!-- pilar 3: pengadaan perangkat -->
+  <g filter="url(#pfShadow)">
+    <circle cx="452" cy="112" r="34" fill="#fff"/>
+    <circle cx="452" cy="112" r="34" fill="none" stroke="#99f6e4" stroke-width="2"/>
+    <rect x="430" y="94" width="34" height="23" rx="3.5" fill="#0d9488"/>
+    <rect x="434" y="98" width="26" height="15" rx="1.5" fill="#ccfbf1"/>
+    <path d="M443 117 V123 M451 117 V123 M438 124 H456" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+    <rect x="458" y="108" width="20" height="18" rx="3" fill="#16a34a"/>
+    <path d="M458 114 H478 M468 108 V114" stroke="#bbf7d0" stroke-width="2"/>
+  </g>
+  <path d="M424 128 Q380 160 362 196" fill="none" stroke="#0d9488" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3 7" stroke-opacity=".7"/>
+
+  <!-- dokumen legal terverifikasi -->
+  <g filter="url(#pfShadow)">
+    <rect x="72" y="66" width="74" height="92" rx="12" fill="#fff"/>
+    <rect x="72" y="66" width="74" height="92" rx="12" fill="none" stroke="#99f6e4" stroke-width="2"/>
+    <rect x="86" y="84" width="46" height="5" rx="2.5" fill="#0f766e"/>
+    <rect x="86" y="96" width="38" height="4" rx="2" fill="#ccfbf1"/>
+    <rect x="86" y="106" width="44" height="4" rx="2" fill="#ccfbf1"/>
+    <rect x="86" y="116" width="30" height="4" rx="2" fill="#ccfbf1"/>
+    <circle cx="132" cy="146" r="17" fill="#16a34a"/>
+    <path d="M124 146 L130 152 L141 140" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M146 120 Q180 136 198 170" fill="none" stroke="#0d9488" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3 7" stroke-opacity=".7"/>
+
+  <!-- partikel -->
+  <g fill="#2dd4bf">
+    <circle cx="200" cy="64" r="4" fill-opacity=".7"/>
+    <circle cx="372" cy="52" r="3" fill-opacity=".6"/>
+    <circle cx="512" cy="200" r="4" fill="#4ade80" fill-opacity=".7"/>
+    <circle cx="44" cy="206" r="3" fill-opacity=".6"/>
+    <circle cx="500" cy="400" r="5" fill="#4ade80" fill-opacity=".5"/>
+    <circle cx="60" cy="420" r="4" fill-opacity=".5"/>
+  </g>
+</svg>
