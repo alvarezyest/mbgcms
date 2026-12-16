@@ -352,7 +352,7 @@ Plugin bawaan ditulis di `initDatabase()`: Contact Form, Google Maps, **Social S
 | `public/home/css/style.css` | Satu stylesheet untuk seluruh situs (beranda, katalog, blog, builder) |
 | `public/home/js/main.js` | Slider hero, navbar saat scroll, animasi, menu mobile |
 | `public/assets/contact-modal.js` | Popup Hubungi Kami → WhatsApp |
-| `public/assets/brand/*.svg` | Logo (`mbg-mark`, `mbg-logo-light/dark`) & favicon |
+| `public/assets/brand/` | Logo (`mbg-logo.png`), favicon (`favicon.png`) & ikon iPhone (`apple-touch-icon.png`) |
 
 **Desain:** warna tosca (`--turquoise`) dan hijau (`--green`) di atas slate gelap. Hero dan footer memakai gradien yang sama dengan pola titik (`--dots`). Variabel desain ada di `:root` pada `style.css`.
 

@@ -259,11 +259,11 @@ function publicPageUrl(array $page): string {
 
 // Brand logo (simbol PT MBG) used in every navbar/footer.
 function brandMarkHtml(): string {
-    return '<img class="nav-logo-mark" src="/public/assets/brand/mbg-mark.svg" alt="" width="40" height="40">';
+    return '<img class="nav-logo-mark" src="/public/assets/brand/mbg-logo.png" alt="Logo PT MBG" width="69" height="40">';
 }
 
 function brandFaviconTags(): string {
-    return '<link rel="icon" type="image/svg+xml" href="/public/assets/brand/favicon.svg">' . "\n";
+    return '<link rel="icon" type="image/png" href="/public/assets/brand/favicon.png"><link rel="apple-touch-icon" href="/public/assets/brand/apple-touch-icon.png">' . "\n";
 }
 
 function publicCatalogNavigation(): string {

@@ -97,7 +97,7 @@ $flags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNES
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Builder: <?= e($page['title'] ?? '') ?> - <?= e(getSetting('site_name', 'CMS')) ?></title>
-<link rel="icon" type="image/svg+xml" href="/public/assets/brand/favicon.svg">
+<link rel="icon" type="image/png" href="/public/assets/brand/favicon.png"><link rel="apple-touch-icon" href="/public/assets/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="assets/css/builder.css?v=<?= @filemtime(__DIR__ . '/assets/css/builder.css') ?>">
 </head>

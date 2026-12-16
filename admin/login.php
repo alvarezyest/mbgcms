@@ -31,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login — PT MBG Admin</title>
-    <link rel="icon" type="image/svg+xml" href="/public/assets/brand/favicon.svg">
+    <link rel="icon" type="image/png" href="/public/assets/brand/favicon.png"><link rel="apple-touch-icon" href="/public/assets/brand/apple-touch-icon.png">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
@@ -39,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         body{font-family:'Inter',sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0f172a 0%,#0d9488 100%);padding:20px}
         .login-card{background:#fff;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.2);padding:30px 28px;width:100%;max-width:340px;animation:floatIn .5s ease}
         @keyframes floatIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
-        .login-logo{width:44px;height:44px;border-radius:12px;margin:0 auto 12px;box-shadow:0 8px 24px rgba(13,148,136,.4)}.login-logo img{display:block;width:100%;height:100%}
+        .login-logo{display:flex;justify-content:center;height:56px;margin:0 auto 12px}.login-logo img{display:block;width:auto;height:100%}
         h1{text-align:center;font-size:19px;font-weight:700;color:#1e293b;margin-bottom:4px}
         .subtitle{text-align:center;color:#94a3b8;font-size:13px;margin-bottom:22px}
         .form-group{margin-bottom:14px}
@@ -57,7 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body>
 <div class="login-card">
-    <div class="login-logo"><img src="/public/assets/brand/mbg-mark.svg" alt="Logo PT MBG" width="44" height="44"></div>
+    <div class="login-logo"><img src="/public/assets/brand/mbg-logo.png" alt="Logo PT MBG" width="76" height="44"></div>
     <h1>PT MBG</h1>
     <p class="subtitle">Masuk ke dashboard</p>
     <?php if ($error): ?><div class="error"><i class="fas fa-exclamation-circle"></i> <?= htmlspecialchars($error) ?></div><?php endif; ?>
