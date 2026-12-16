@@ -87,6 +87,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
 /* Saat di-scroll: kapsul mengambang berubah jadi bar penuh selebar layar yang menempel di atas.
    Padding mengikuti posisi kapsul agar logo & menu tidak bergeser. */
+.nav-wrap.is-scrolled,
 .nav-wrap:has(.nav.scrolled) {
   top: 0;
 }

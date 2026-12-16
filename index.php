@@ -30,6 +30,12 @@ function servePublicHtml(string $file, string $dir): void {
         return is_file(__DIR__ . '/' . $m[2] . '.php') ? $m[0] : $m[1] . '/' . $m[2];
     }, $html);
 
+    // CSS/JS lokal diberi versi (waktu ubah file) agar browser & hosting tidak memakai versi lama.
+    $html = preg_replace_callback('#\b(href|src)="(/public/[^"?\#]+\.(?:css|js))"#i', function ($m) {
+        $mtime = @filemtime(__DIR__ . $m[2]);
+        return $mtime ? $m[1] . '="' . $m[2] . '?v=' . $mtime . '"' : $m[0];
+    }, $html);
+
     // Form "Hubungi Kami" (tombol .nav-cta) -> WhatsApp
     $tag = '<script src="/public/assets/contact-modal.js" defer></script>';
     $html = stripos($html, '</body>') !== false ? preg_replace('#</body>#i', $tag . '</body>', $html, 1) : $html . $tag;

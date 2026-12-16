@@ -219,11 +219,10 @@
   const navWrap = document.querySelector('.nav-wrap');
 
   function onScroll() {
-    if (window.scrollY > 40) {
-      nav.classList.add('scrolled');
-    } else {
-      nav.classList.remove('scrolled');
-    }
+    const scrolled = window.scrollY > 40;
+    nav.classList.toggle('scrolled', scrolled);
+    // Class di pembungkus juga, agar tetap jalan di browser tanpa dukungan :has().
+    if (navWrap) navWrap.classList.toggle('is-scrolled', scrolled);
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();

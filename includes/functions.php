@@ -291,7 +291,7 @@ function publicCatalogNavigation(): string {
         . '<div class="nav-links" id="navLinks">' . $links . '</div>'
         . '<button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><i class="fas fa-bars"></i></button>'
         . '</nav></div>'
-        . '<script>(function(){var toggle=document.querySelector(".nav-toggle");var links=document.querySelector(".nav-links");var nav=document.querySelector(".nav");if(toggle&&links){toggle.addEventListener("click",function(){var open=links.classList.toggle("open");toggle.setAttribute("aria-expanded",open?"true":"false");});links.querySelectorAll("a").forEach(function(link){link.addEventListener("click",function(){links.classList.remove("open");toggle.setAttribute("aria-expanded","false");});});}if(nav){var update=function(){nav.classList.toggle("scrolled",window.scrollY>40);};window.addEventListener("scroll",update,{passive:true});update();}})();</script>';
+        . '<script>(function(){var toggle=document.querySelector(".nav-toggle");var links=document.querySelector(".nav-links");var nav=document.querySelector(".nav");if(toggle&&links){toggle.addEventListener("click",function(){var open=links.classList.toggle("open");toggle.setAttribute("aria-expanded",open?"true":"false");});links.querySelectorAll("a").forEach(function(link){link.addEventListener("click",function(){links.classList.remove("open");toggle.setAttribute("aria-expanded","false");});});}if(nav){var wrap=nav.parentNode;var update=function(){var s=window.scrollY>40;nav.classList.toggle("scrolled",s);if(wrap)wrap.classList.toggle("is-scrolled",s);};window.addEventListener("scroll",update,{passive:true});update();}})();</script>';
 }
 
 function publicCatalogFooter(): string {
