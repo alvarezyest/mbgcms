@@ -30,6 +30,3 @@ DirectoryIndex index.php index.html
 <FilesMatch "\.(json|md|log|sh|sql)$">
     Require all denied
 </FilesMatch>
-<FilesMatch "^(dev-router|fix-permissions)\.php$">
-    # fix-permissions.php hanya dipakai sekali saat instalasi; hapus lalu baris ini tidak berpengaruh.
-</FilesMatch>
