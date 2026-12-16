@@ -85,11 +85,7 @@
 
 .pf-legal{background:linear-gradient(180deg,#f0fdfa,#fff)}
 .pf-legal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
-.pf-doc{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:22px;border-radius:24px;background:#fff;border:1px solid rgba(13,148,136,.16);box-shadow:0 16px 40px rgba(15,23,42,.06)}
-.pf-doc-preview{position:relative;display:block;align-self:start;overflow:hidden;border:1px solid #e2e8f0;border-radius:14px;background:#f8fafc;cursor:zoom-in}
-.pf-doc-preview img{width:100%;aspect-ratio:1/1.414;object-fit:cover;object-position:top;transition:transform .35s ease}
-.pf-doc-preview:hover img{transform:scale(1.04)}
-.pf-doc-zoom{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(15,23,42,.82);color:#fff;font-size:.76rem;font-weight:600;white-space:nowrap}
+.pf-doc{display:block;padding:22px;border-radius:24px;background:#fff;border:1px solid rgba(13,148,136,.16);box-shadow:0 16px 40px rgba(15,23,42,.06)}
 .pf-doc-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:#dcfce7;color:#15803d;font-size:.74rem;font-weight:700}
 .pf-doc h3{margin:12px 0 12px;font-size:1.08rem;line-height:1.45;color:var(--slate)}
 .pf-doc dl{display:grid;gap:8px;margin:0 0 18px}
@@ -114,17 +110,10 @@
 .pf-office address i{margin-top:5px;color:#5eead4;font-size:1.2rem}
 .pf-office address strong{color:#fff}
 
-.pf-viewer{width:min(900px,94vw);max-height:94vh;padding:0;border:0;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.4)}
-.pf-viewer::backdrop{background:rgba(15,23,42,.72);backdrop-filter:blur(4px)}
-.pf-viewer-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:#0f172a;color:#fff;font-size:.92rem}
-.pf-viewer-close{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;font-size:1.1rem}
-.pf-viewer-close:hover{background:rgba(255,255,255,.22)}
-.pf-viewer-img{width:100%;height:auto;max-height:calc(94vh - 60px);object-fit:contain;background:#f8fafc}
-
 @media(max-width:1080px){.pf-kbli-grid,.pf-values-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pf-legal-grid{grid-template-columns:1fr}}
 @media(max-width:900px){.pf-hero{padding:124px 0 64px}.pf-hero-grid,.pf-intro-grid,.pf-vm-grid,.pf-office-box{grid-template-columns:1fr}.pf-hero-art{order:-1;width:100%;max-width:400px;margin-inline:auto}.pf-facts{position:static}.pf-name-grid,.pf-pillar-grid{grid-template-columns:1fr}}
-@media(max-width:620px){.pf-kbli-grid,.pf-values-grid{grid-template-columns:1fr}.pf-doc{grid-template-columns:1fr}.pf-doc-preview{max-width:260px}.pf-office-box{padding:30px 22px}}
-@media(prefers-reduced-motion:reduce){.pf-hero-art img{animation:none}.pf-card,.pf-doc-preview img{transition:none}}
+@media(max-width:620px){.pf-kbli-grid,.pf-values-grid{grid-template-columns:1fr}.pf-office-box{padding:30px 22px}}
+@media(prefers-reduced-motion:reduce){.pf-hero-art img{animation:none}.pf-card{transition:none}}
 </style>
 </head>
 <body class="catalog-page">
@@ -169,7 +158,7 @@
         <div><dt>Pendiri</dt><dd>Ujang Taryana</dd></div>
         <div><dt>Kedudukan</dt><dd>Kota Depok, Jawa Barat</dd></div>
       </dl>
-      <a href="#legalitas" class="pf-facts-link">Lihat dokumen legalitas <i class="fas fa-arrow-down"></i></a>
+      <a href="#legalitas" class="pf-facts-link">Lihat data legalitas <i class="fas fa-arrow-down"></i></a>
     </aside>
   </div>
 </section>
@@ -301,10 +290,6 @@
     </header>
     <div class="pf-legal-grid">
       <article class="pf-doc">
-        <button type="button" class="pf-doc-preview" data-doc-src="/public/assets/legal/sk-pengesahan-kemenkumham.jpg" data-doc-title="Keputusan Menteri Hukum RI: Pengesahan Pendirian Badan Hukum" aria-label="Perbesar dokumen SK Pengesahan">
-          <img src="/public/assets/legal/sk-pengesahan-kemenkumham.jpg" alt="Keputusan Menteri Hukum RI Nomor AHU-A128718.AH.01.30.Tahun 2026 tentang Pengesahan Pendirian Badan Hukum Perseroan Perorangan Maqom Balada Genta" loading="lazy">
-          <span class="pf-doc-zoom"><i class="fas fa-magnifying-glass-plus"></i> Perbesar</span>
-        </button>
         <div class="pf-doc-body">
           <span class="pf-doc-badge"><i class="fas fa-circle-check"></i> Terverifikasi AHU</span>
           <h3>Keputusan Menteri Hukum RI tentang Pengesahan Pendirian Badan Hukum</h3>
@@ -319,10 +304,6 @@
         </div>
       </article>
       <article class="pf-doc">
-        <button type="button" class="pf-doc-preview" data-doc-src="/public/assets/legal/surat-pernyataan-pendirian.jpg" data-doc-title="Surat Pernyataan Pendirian Perseroan Perorangan" aria-label="Perbesar dokumen Surat Pernyataan Pendirian">
-          <img src="/public/assets/legal/surat-pernyataan-pendirian.jpg" alt="Surat Pernyataan Pendirian Perseroan Perorangan Maqom Balada Genta, dengan data pribadi pendiri disamarkan" loading="lazy">
-          <span class="pf-doc-zoom"><i class="fas fa-magnifying-glass-plus"></i> Perbesar</span>
-        </button>
         <div class="pf-doc-body">
           <span class="pf-doc-badge"><i class="fas fa-circle-check"></i> Disetujui elektronik</span>
           <h3>Surat Pernyataan Pendirian Perseroan Perorangan</h3>
@@ -331,7 +312,6 @@
             <div><dt>Alamat</dt><dd>Pondok Petir, Bojongsari, Kota Depok</dd></div>
             <div><dt>Kegiatan usaha</dt><dd>6 bidang usaha (KBLI)</dd></div>
           </dl>
-          <p class="pf-doc-note"><i class="fas fa-user-shield"></i> Data pribadi pendiri (tanggal lahir, alamat, NIK, dan NPWP) disamarkan untuk melindungi privasi.</p>
         </div>
       </article>
     </div>
@@ -357,13 +337,7 @@
   </div>
 </section>
 
-<dialog class="pf-viewer" aria-label="Pratinjau dokumen">
-  <div class="pf-viewer-head"><strong class="pf-viewer-title"></strong><button type="button" class="pf-viewer-close" aria-label="Tutup"><i class="fas fa-xmark"></i></button></div>
-  <img class="pf-viewer-img" src="" alt="">
-</dialog>
-
 <footer class="footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a href="/public/home/" class="nav-logo"><img class="nav-logo-mark" src="/public/assets/brand/mbg-logo.png" alt="Logo PT MBG" width="69" height="40">PT MBG</a><p>Mitra teknologi untuk solusi software, konsultasi IT, dan kebutuhan produk digital bisnis Anda.</p></div><div><h4>Navigasi</h4><ul><li><a href="/tentang">Tentang Kami</a></li><li><a href="/public/home/index.html#services">Layanan</a></li><li><a href="/public/pages/produk.html">Katalog Produk</a></li><li><a href="/public/pages/blog.html">Blog</a></li></ul></div><div><h4>Produk</h4><ul><li><a href="/public/pages/produk.html">Windows 11</a></li><li><a href="/public/pages/produk.html">Kaspersky Antivirus</a></li><li><a href="/public/pages/produk.html">Google Cloud &amp; Microsoft 365</a></li></ul></div><div><h4>Kontak</h4><ul><li><a href="mailto:info@baladagenta.com">info@baladagenta.com</a></li><li><a href="https://wa.me/6281313616756" target="_blank" rel="noopener noreferrer">WhatsApp</a></li><li>Jakarta, Indonesia</li></ul></div></div><div class="footer-bottom"><span>&copy; 2026 PT MBG. All rights reserved.</span></div></div></footer>
-<script>(function(){var dlg=document.querySelector(".pf-viewer");if(!dlg)return;var img=dlg.querySelector(".pf-viewer-img"),title=dlg.querySelector(".pf-viewer-title");document.querySelectorAll("[data-doc-src]").forEach(function(btn){btn.addEventListener("click",function(){if(typeof dlg.showModal!=="function"){window.open(btn.dataset.docSrc,"_blank");return;}img.src=btn.dataset.docSrc;img.alt=btn.dataset.docTitle||"";title.textContent=btn.dataset.docTitle||"";dlg.showModal();});});dlg.querySelector(".pf-viewer-close").addEventListener("click",function(){dlg.close();});dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close();});})();
-</script>
+<script></script>
 </body>
 </html>
