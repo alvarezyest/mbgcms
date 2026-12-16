@@ -5,12 +5,13 @@ $action=$_GET['action']??'list';$id=(int)($_GET['id']??0);
 
 if($_SERVER['REQUEST_METHOD']==='POST'){
     if(!verifyCsrf($_POST['csrf_token']??'')){flash('error','Invalid CSRF');redirect('pages.php');}
-    $title=trim($_POST['title']??'');$slug=uniqueSlug('pages',trim($_POST['slug']??'')?:slugify($title),(int)($_POST['id']??0));
+    $title=trim($_POST['title']??'');$slugInput=trim($_POST['slug']??'');$slug=uniqueSlug('pages',slugify($slugInput!==''?$slugInput:$title),(int)($_POST['id']??0));
     $content=$_POST['content']??'';$custom_css=$_POST['custom_css']??'';$custom_js=$_POST['custom_js']??'';
-    $status=$_POST['status']??'draft';$is_frontpage=isset($_POST['is_frontpage'])?1:0;
+    $status=in_array($_POST['status']??'',['draft','published'],true)?$_POST['status']:'draft';$is_frontpage=isset($_POST['is_frontpage'])?1:0;
     $seo_title=trim($_POST['seo_title']??'');$seo_description=trim($_POST['seo_description']??'');$seo_keywords=trim($_POST['seo_keywords']??'');
     $page_id=(int)($_POST['id']??0);
     $oldPage=$page_id?findById('pages',$page_id):null;
+    if($page_id&&!$oldPage){flash('error','Page tidak ditemukan.');redirect('pages.php');}
     if(!$title){flash('error','Judul wajib.');redirect($page_id?"pages.php?action=edit&id=$page_id":'pages.php?action=create');}
     if($is_frontpage){foreach(loadData('pages') as $p){if(!empty($p['is_frontpage'])) update('pages',$p['id'],['is_frontpage'=>0]);}}
     $now=date('Y-m-d H:i:s');
@@ -30,16 +31,18 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
     if($savedPage){syncPageToPublic($savedPage);syncPageMenuItem($savedPage);}
     redirect('pages.php');
 }
+if(in_array($action,['delete','set_frontpage'],true)&&$id) requireCsrfGet('pages.php');
 if($action==='delete'&&$id){$deletedPage=findById('pages',$id);update('pages',$id,['status'=>'trash']);if($deletedPage)removePageFromPublic($deletedPage['slug']??'');flash('success','Page ke trash.');redirect('pages.php');}
 if($action==='set_frontpage'&&$id){
     foreach(loadData('pages') as $p){if(!empty($p['is_frontpage'])) update('pages',$p['id'],['is_frontpage'=>0]);}
     update('pages',$id,['is_frontpage'=>1,'status'=>'published']);$frontPage=findById('pages',$id);if($frontPage)syncPageToPublic($frontPage);flash('success','Jadi Frontpage.');redirect('pages.php');
 }
+// Cari data sebelum header dikirim, supaya redirect() masih bisa bekerja.
+$page=null;
+if($action==='edit'&&$id){$page=findById('pages',$id);if(!$page){flash('error','Tidak ditemukan.');redirect('pages.php');}}
 include __DIR__.'/includes/header.php';
 
 if($action==='create'||$action==='edit'):
-$page=null;
-if($action==='edit'&&$id){$page=findById('pages',$id);if(!$page){flash('error','Tidak ditemukan.');redirect('pages.php');}}
 ?>
 <div class="card"><div class="card-header"><h2 class="card-title"><?=$action==='edit'?'Edit Page':'Buat Page Baru'?></h2>
 <div style="display:flex;gap:8px"><?php if($page):?><a href="builder.php?id=<?=$page['id']?>" target="_blank" rel="noopener" class="btn btn-primary btn-sm"><i class="fas fa-wand-magic-sparkles"></i> Edit dengan Builder</a><?php endif;?><a href="pages.php" class="btn btn-secondary btn-sm"><i class="fas fa-arrow-left"></i> Kembali</a></div></div>
@@ -96,12 +99,12 @@ usort($pages, function($a,$b){ if(($b['is_frontpage']??0)!=($a['is_frontpage']??
 <td><code style="font-size:12px;color:var(--text-muted)"><?=e($p['slug'])?></code></td>
 <td><span class="badge badge-<?=($p['status']??'')==='published'?'success':'warning'?>"><?=e($p['status']??'')?></span></td>
 <td><?php if(!empty($p['is_frontpage'])):?><a href="<?=e(publicPageUrl($p))?>" target="_blank" rel="noopener noreferrer" title="Buka halaman di tab baru"><i class="fas fa-home" style="color:var(--primary)"></i></a>
-<?php else:?><a href="pages.php?action=set_frontpage&id=<?=$p['id']?>" class="btn btn-sm btn-secondary" title="Set Frontpage"><i class="fas fa-home"></i></a><?php endif;?></td>
+<?php else:?><a href="pages.php?action=set_frontpage&id=<?=$p['id']?>&<?=e(csrfQuery())?>" class="btn btn-sm btn-secondary" title="Set Frontpage"><i class="fas fa-home"></i></a><?php endif;?></td>
 <td><?=formatDate($p['created_at']??'')?></td>
 <td><div class="btn-group">
 <a href="builder.php?id=<?=$p['id']?>" target="_blank" rel="noopener" class="btn btn-sm btn-primary btn-icon" title="Edit visual (drag &amp; drop)"><i class="fas fa-wand-magic-sparkles"></i></a>
 <a href="pages.php?action=edit&id=<?=$p['id']?>" class="btn btn-sm btn-secondary btn-icon" title="Edit kode"><i class="fas fa-edit"></i></a>
-<a href="pages.php?action=delete&id=<?=$p['id']?>" class="btn btn-sm btn-danger btn-icon" data-confirm="Trash?"><i class="fas fa-trash"></i></a>
+<a href="pages.php?action=delete&id=<?=$p['id']?>&<?=e(csrfQuery())?>" class="btn btn-sm btn-danger btn-icon" data-confirm="Trash?"><i class="fas fa-trash"></i></a>
 </div></td></tr>
 <?php endforeach;?></tbody></table></div><?php endif;?>
 </div></div>

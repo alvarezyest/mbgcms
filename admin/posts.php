@@ -23,10 +23,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
     $title = trim($_POST['title'] ?? '');
-    $slug = uniqueSlug('posts', trim($_POST['slug'] ?? '') ?: slugify($title), (int)($_POST['id'] ?? 0));
+    $slugInput = trim($_POST['slug'] ?? '');
+    $slug = uniqueSlug('posts', slugify($slugInput !== '' ? $slugInput : $title), (int)($_POST['id'] ?? 0));
     $content = $_POST['content'] ?? '';
     $excerpt = trim($_POST['excerpt'] ?? '');
-    $status = $_POST['status'] ?? 'draft';
+    $status = in_array($_POST['status'] ?? '', ['draft', 'published'], true) ? $_POST['status'] : 'draft';
     $category_id = (int)($_POST['category_id'] ?? 0) ?: null;
     $seo_title = trim($_POST['seo_title'] ?? '');
     $seo_description = trim($_POST['seo_description'] ?? '');
@@ -40,6 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $now = date('Y-m-d H:i:s');
     if ($post_id) {
         $existing = findById('posts', $post_id);
+        if (!$existing) { flash('error','Post tidak ditemukan.'); redirect('posts.php'); }
         update('posts', $post_id, [
             'title'=>$title,'slug'=>$slug,'content'=>$content,'excerpt'=>$excerpt,'status'=>$status,
             'category_id'=>$category_id,'seo_title'=>$seo_title,'seo_description'=>$seo_description,
@@ -83,19 +85,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     redirect('posts.php');
 }
 
+if (in_array($action, ['delete', 'restore', 'force_delete'], true) && $id) requireCsrfGet('posts.php');
 if ($action === 'delete' && $id) { update('posts',$id,['status'=>'trash']); syncBlogToPublic(); flash('success','Post dipindahkan ke trash.'); redirect('posts.php'); }
 if ($action === 'restore' && $id) { update('posts',$id,['status'=>'draft']); syncBlogToPublic(); flash('success','Post dipulihkan.'); redirect('posts.php'); }
 if ($action === 'force_delete' && $id) { deleteById('posts',$id); saveData('post_tags', array_values(array_filter(loadData('post_tags'), fn($r) => (int)$r['post_id'] !== $id))); syncBlogToPublic(); flash('success','Post dihapus permanen.'); redirect('posts.php?status=trash'); }
+
+// Cari data sebelum header dikirim, supaya redirect() masih bisa bekerja.
+$post = null; $postTags = '';
+if ($action === 'edit' && $id) {
+    $post = findById('posts', $id);
+    if (!$post) { flash('error','Post tidak ditemukan.'); redirect('posts.php'); }
+}
 
 include __DIR__ . '/includes/header.php';
 $categories = loadData('categories');
 usort($categories, fn($a,$b)=>strcmp($a['name']??'',$b['name']??''));
 
 if ($action === 'create' || $action === 'edit'):
-    $post = null; $postTags = '';
-    if ($action === 'edit' && $id) {
-        $post = findById('posts', $id);
-        if (!$post) { flash('error','Post tidak ditemukan.'); redirect('posts.php'); }
+    if ($post) {
         $pt = findWhere('post_tags', fn($r) => (int)$r['post_id'] === $id);
         $tagNames = [];
         foreach ($pt as $r) {
@@ -235,14 +242,14 @@ if ($action === 'create' || $action === 'edit'):
                 <td><?= formatDate($p['created_at']??'') ?></td>
                 <td><div class="btn-group">
                     <?php if (($p['status']??'')==='trash'): ?>
-                    <a href="posts.php?action=restore&id=<?= $p['id'] ?>" class="btn btn-sm btn-success btn-icon"><i class="fas fa-undo"></i></a>
-                    <a href="posts.php?action=force_delete&id=<?= $p['id'] ?>" class="btn btn-sm btn-danger btn-icon" data-confirm="Hapus permanen?"><i class="fas fa-trash"></i></a>
+                    <a href="posts.php?action=restore&id=<?= $p['id'] ?>&<?= e(csrfQuery()) ?>" class="btn btn-sm btn-success btn-icon"><i class="fas fa-undo"></i></a>
+                    <a href="posts.php?action=force_delete&id=<?= $p['id'] ?>&<?= e(csrfQuery()) ?>" class="btn btn-sm btn-danger btn-icon" data-confirm="Hapus permanen?"><i class="fas fa-trash"></i></a>
                     <?php else: ?>
                     <?php if (($p['status']??'')==='published'): ?>
                     <a href="<?= e(postPublicUrl($p)) ?>" class="btn btn-sm btn-secondary btn-icon" target="_blank" rel="noopener noreferrer" title="Lihat artikel"><i class="fas fa-eye"></i></a>
                     <?php endif; ?>
                     <a href="posts.php?action=edit&id=<?= $p['id'] ?>" class="btn btn-sm btn-secondary btn-icon"><i class="fas fa-edit"></i></a>
-                    <a href="posts.php?action=delete&id=<?= $p['id'] ?>" class="btn btn-sm btn-danger btn-icon" data-confirm="Pindahkan ke trash?"><i class="fas fa-trash"></i></a>
+                    <a href="posts.php?action=delete&id=<?= $p['id'] ?>&<?= e(csrfQuery()) ?>" class="btn btn-sm btn-danger btn-icon" data-confirm="Pindahkan ke trash?"><i class="fas fa-trash"></i></a>
                     <?php endif; ?>
                 </div></td>
             </tr>

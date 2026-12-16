@@ -4,14 +4,15 @@ $pageTitle='Categories';$currentPage='categories';$breadcrumb='Categories';
 $action=$_GET['action']??'list';$id=(int)($_GET['id']??0);
 if($_SERVER['REQUEST_METHOD']==='POST'){
     if(!verifyCsrf($_POST['csrf_token']??'')){flash('error','Invalid CSRF');redirect('categories.php');}
-    $name=trim($_POST['name']??'');$slug=uniqueSlug('categories',trim($_POST['slug']??'')?:slugify($name),(int)($_POST['id']??0));
+    $name=trim($_POST['name']??'');$slugInput=trim($_POST['slug']??'');$slug=uniqueSlug('categories',slugify($slugInput!==''?$slugInput:$name),(int)($_POST['id']??0));
     $desc=trim($_POST['description']??'');$cat_id=(int)($_POST['id']??0);
     if(!$name){flash('error','Nama wajib.');redirect('categories.php');}
     if($cat_id){update('categories',$cat_id,['name'=>$name,'slug'=>$slug,'description'=>$desc]);flash('success','Kategori diperbarui.');}
     else{insert('categories',['name'=>$name,'slug'=>$slug,'description'=>$desc,'created_at'=>date('Y-m-d H:i:s')]);flash('success','Kategori ditambahkan.');}
+    syncBlogToPublic(); // nama kategori tampil di halaman blog statis
     redirect('categories.php');
 }
-if($action==='delete'&&$id){deleteById('categories',$id);flash('success','Dihapus.');redirect('categories.php');}
+if($action==='delete'&&$id){requireCsrfGet('categories.php');deleteById('categories',$id);syncBlogToPublic();flash('success','Dihapus.');redirect('categories.php');}
 $editCat=($action==='edit'&&$id)?findById('categories',$id):null;
 $categories=loadData('categories');usort($categories,fn($a,$b)=>strcmp($a['name']??'',$b['name']??''));
 $posts=loadData('posts');
@@ -35,7 +36,7 @@ include __DIR__.'/includes/header.php';
 <td><span class="badge badge-primary"><?=$pc?></span></td>
 <td><div class="btn-group">
 <a href="categories.php?action=edit&id=<?=$cat['id']?>" class="btn btn-sm btn-secondary btn-icon"><i class="fas fa-edit"></i></a>
-<a href="categories.php?action=delete&id=<?=$cat['id']?>" class="btn btn-sm btn-danger btn-icon" data-confirm="Hapus?"><i class="fas fa-trash"></i></a>
+<a href="categories.php?action=delete&id=<?=$cat['id']?>&<?=e(csrfQuery())?>" class="btn btn-sm btn-danger btn-icon" data-confirm="Hapus?"><i class="fas fa-trash"></i></a>
 </div></td></tr><?php endforeach;?></tbody></table></div><?php endif;?>
 </div></div></div>
 <?php include __DIR__.'/includes/footer.php';?>

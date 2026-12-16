@@ -4,9 +4,14 @@ requireAdmin();
 $pageTitle='Settings';$currentPage='settings';$breadcrumb='Settings';
 if($_SERVER['REQUEST_METHOD']==='POST'){
     if(!verifyCsrf($_POST['csrf_token']??'')){flash('error','Invalid CSRF');redirect('settings.php');}
-    foreach(['site_name','site_tagline','site_url','posts_per_page','timezone','date_format'] as $key){
+    foreach(['site_name','site_tagline','site_url'] as $key){
         if(isset($_POST[$key])) setSetting($key,trim($_POST[$key]));
     }
+    // Nilai pilihan divalidasi agar tidak tersimpan nilai yang merusak tampilan.
+    $perPage=(int)($_POST['posts_per_page']??10);
+    setSetting('posts_per_page',(string)max(1,min(100,$perPage)));
+    if(in_array($_POST['timezone']??'',timezone_identifiers_list(),true)) setSetting('timezone',$_POST['timezone']);
+    if(in_array($_POST['date_format']??'',['d M Y','Y-m-d','d/m/Y','M d, Y'],true)) setSetting('date_format',$_POST['date_format']);
     setSetting('allow_comments',isset($_POST['allow_comments'])?'1':'0');
     flash('success','Settings disimpan.');redirect('settings.php');
 }
@@ -39,7 +44,7 @@ foreach($tzs as $tz):?><option value="<?=$tz?>" <?=$ctz===$tz?'selected':''?>><?
 <div class="card-body"><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
 <div style="padding:14px;background:var(--bg-body);border-radius:10px"><div style="font-size:12px;color:var(--text-muted)">PHP Version</div><div style="font-weight:600"><?=PHP_VERSION?></div></div>
 <div style="padding:14px;background:var(--bg-body);border-radius:10px"><div style="font-size:12px;color:var(--text-muted)">Storage</div><div style="font-weight:600">JSON Files</div></div>
-<div style="padding:14px;background:var(--bg-body);border-radius:10px"><div style="font-size:12px;color:var(--text-muted)">Server</div><div style="font-weight:600"><?=$_SERVER['SERVER_SOFTWARE']??'CLI'?></div></div>
+<div style="padding:14px;background:var(--bg-body);border-radius:10px"><div style="font-size:12px;color:var(--text-muted)">Server</div><div style="font-weight:600"><?=e($_SERVER['SERVER_SOFTWARE']??'CLI')?></div></div>
 <div style="padding:14px;background:var(--bg-body);border-radius:10px"><div style="font-size:12px;color:var(--text-muted)">CMS Version</div><div style="font-weight:600">1.0.0 by Genta</div></div>
 </div></div></div>
 <?php include __DIR__.'/includes/footer.php';?>

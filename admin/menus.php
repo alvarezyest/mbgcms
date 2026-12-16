@@ -3,7 +3,7 @@ require_once __DIR__ . '/includes/auth.php';
 $pageTitle='Menu';$currentPage='menus';$breadcrumb='Menu';
 $menus=loadData('menus');$menu=$menus[0]??null;
 if(!$menu){insert('menus',['name'=>'Primary Menu','location'=>'primary','created_at'=>date('Y-m-d H:i:s')]);$menus=loadData('menus');$menu=$menus[0];}
-$menuId=$menu['id'];
+$menuId=(int)$menu['id'];
 if($_SERVER['REQUEST_METHOD']==='POST'){
     if(!verifyCsrf($_POST['csrf_token']??'')){flash('error','Invalid CSRF');redirect('menus.php');}
     $act=$_POST['form_action']??'';
@@ -69,7 +69,7 @@ include __DIR__.'/includes/header.php';
 <?php else:foreach($availablePosts as $pt):?><form method="POST" style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
 <?=csrfField()?><input type="hidden" name="form_action" value="add_item"><input type="hidden" name="type" value="post">
 <input type="hidden" name="object_id" value="<?=$pt['id']?>"><input type="hidden" name="title" value="<?=e($pt['title'])?>">
-<input type="hidden" name="url" value="/post/<?=e($pt['slug'])?>">
+<input type="hidden" name="url" value="<?=e(postPublicUrl($pt))?>">
 <span style="flex:1;font-size:13px"><?=e($pt['title'])?></span>
 <button type="submit" class="btn btn-sm btn-secondary"><i class="fas fa-plus"></i></button></form><?php endforeach;endif;?></div>
 </div></div>

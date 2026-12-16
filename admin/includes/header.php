@@ -37,16 +37,16 @@
             </div>
             <div class="user-menu" id="userMenu">
                 <div class="user-avatar">
-                    <?= strtoupper(substr($user['full_name'] ?? $user['username'], 0, 1)) ?>
+                    <?= e(mb_strtoupper(mb_substr(($user['full_name'] ?? '') ?: $user['username'], 0, 1))) ?>
                 </div>
                 <div class="user-info">
-                    <div class="user-name"><?= e($user['full_name'] ?? $user['username']) ?></div>
+                    <div class="user-name"><?= e(($user['full_name'] ?? '') ?: $user['username']) ?></div>
                     <div class="user-role"><?= e($user['role']) ?></div>
                 </div>
                 <i class="fas fa-chevron-down" style="font-size:11px;color:var(--text-muted)"></i>
                 <div class="dropdown-menu">
                     <a href="profile.php" class="dropdown-item"><i class="fas fa-user"></i> Profile</a>
-                    <a href="settings.php" class="dropdown-item"><i class="fas fa-cog"></i> Settings</a>
+                    <?php if (isAdmin()): ?><a href="settings.php" class="dropdown-item"><i class="fas fa-cog"></i> Settings</a><?php endif; ?>
                     <hr style="border:none;border-top:1px solid var(--border);margin:6px 0">
                     <a href="logout.php" class="dropdown-item danger"><i class="fas fa-sign-out-alt"></i> Logout</a>
                 </div>

@@ -86,6 +86,12 @@ function requireLogin(): void {
     if (!isLoggedIn()) {
         redirect('login.php');
     }
+    // Akun dihapus saat sesi masih aktif: akhiri sesi agar halaman tidak error.
+    if (currentUser() === null) {
+        $_SESSION = [];
+        session_destroy();
+        redirect('login.php');
+    }
 }
 
 function requireAdmin(): void {
@@ -98,6 +104,7 @@ function requireAdmin(): void {
 
 function timeAgo(string $datetime): string {
     $time = strtotime($datetime);
+    if ($time === false) return '-';
     $diff = time() - $time;
     if ($diff < 60) return 'baru saja';
     if ($diff < 3600) return floor($diff / 60) . ' menit lalu';
@@ -120,7 +127,8 @@ function uploadFile(array $file, string $folder = 'uploads'): ?string {
     if ($file['error'] !== UPLOAD_ERR_OK) return null;
     $allowed = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'svg'];
     $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
-    if (!in_array($ext, $allowed)) return null;
+    if (!in_array($ext, $allowed, true)) return null;
+    if (!isSafeImageUpload($file['tmp_name'], $ext)) return null;
     $dir = __DIR__ . '/../' . $folder;
     if (!is_dir($dir)) mkdir($dir, 0755, true);
     $filename = uniqid() . '_' . time() . '.' . $ext;
@@ -129,6 +137,37 @@ function uploadFile(array $file, string $folder = 'uploads'): ?string {
         return $folder . '/' . $filename;
     }
     return null;
+}
+
+// Cek isi file, bukan hanya ekstensinya: file non-gambar yang diganti namanya ditolak,
+// dan SVG yang berisi script/event handler ditolak karena bisa menjalankan JavaScript.
+function isSafeImageUpload(string $tmpPath, string $ext): bool {
+    if (!is_file($tmpPath)) return false;
+    $mime = (new finfo(FILEINFO_MIME_TYPE))->file($tmpPath);
+    $expected = [
+        'jpg' => ['image/jpeg'], 'jpeg' => ['image/jpeg'], 'png' => ['image/png'],
+        'gif' => ['image/gif'], 'webp' => ['image/webp'],
+        'svg' => ['image/svg+xml', 'image/svg', 'text/xml', 'application/xml', 'text/plain'],
+    ];
+    if (!in_array($mime, $expected[$ext] ?? [], true)) return false;
+    if ($ext === 'svg') {
+        $svg = (string)file_get_contents($tmpPath);
+        if (stripos($svg, '<svg') === false) return false;
+        if (preg_match('/<\s*script|<\s*foreignObject|\son[a-z]+\s*=|javascript:|<!ENTITY/i', $svg)) return false;
+    }
+    return true;
+}
+
+// Token CSRF untuk link aksi (hapus, pulihkan, setujui, dll.) yang memakai GET.
+function csrfQuery(): string {
+    return 'token=' . rawurlencode(csrfToken());
+}
+
+function requireCsrfGet(string $fallback): void {
+    if (!verifyCsrf($_GET['token'] ?? '')) {
+        flash('error', 'Sesi tidak valid. Muat ulang halaman lalu coba lagi.');
+        redirect($fallback);
+    }
 }
 
 function csrfToken(): string {
@@ -271,6 +310,12 @@ function publicCatalogFooter(): string {
 function syncPageToPublic(array $page): bool {
     $slug = trim((string)($page['slug'] ?? ''));
     if ($slug === '') return false;
+
+    // Hanya page yang terbit yang boleh punya file publik; draft/trash dihapus dari website.
+    if (($page['status'] ?? '') !== 'published') {
+        removePageFromPublic($slug);
+        return true;
+    }
 
     $dir = __DIR__ . '/../public/pages';
     if (!is_dir($dir) && !mkdir($dir, 0755, true) && !is_dir($dir)) return false;

@@ -6,6 +6,7 @@ $breadcrumb = 'Comments';
 $action = $_GET['action'] ?? '';
 $id = (int)($_GET['id'] ?? 0);
 
+if (in_array($action, ['approve', 'spam', 'delete'], true) && $id) requireCsrfGet('comments.php');
 if ($action === 'approve' && $id) {
     update('comments', $id, ['status' => 'approved']);
     flash('success', 'Komentar disetujui.');
@@ -71,12 +72,12 @@ include __DIR__ . '/includes/header.php';
                 </div>
                 <div class="btn-group">
                     <?php if (($c['status'] ?? '') !== 'approved'): ?>
-                    <a href="comments.php?action=approve&id=<?= $c['id'] ?>" class="btn btn-sm btn-success"><i class="fas fa-check"></i> Approve</a>
+                    <a href="comments.php?action=approve&id=<?= $c['id'] ?>&<?= e(csrfQuery()) ?>" class="btn btn-sm btn-success"><i class="fas fa-check"></i> Approve</a>
                     <?php endif; ?>
                     <?php if (($c['status'] ?? '') !== 'spam'): ?>
-                    <a href="comments.php?action=spam&id=<?= $c['id'] ?>" class="btn btn-sm btn-warning"><i class="fas fa-ban"></i> Spam</a>
+                    <a href="comments.php?action=spam&id=<?= $c['id'] ?>&<?= e(csrfQuery()) ?>" class="btn btn-sm btn-warning"><i class="fas fa-ban"></i> Spam</a>
                     <?php endif; ?>
-                    <a href="comments.php?action=delete&id=<?= $c['id'] ?>" class="btn btn-sm btn-danger" data-confirm="Hapus komentar?"><i class="fas fa-trash"></i></a>
+                    <a href="comments.php?action=delete&id=<?= $c['id'] ?>&<?= e(csrfQuery()) ?>" class="btn btn-sm btn-danger" data-confirm="Hapus komentar?"><i class="fas fa-trash"></i></a>
                 </div>
             </div>
             <?php endforeach; ?>

@@ -16,11 +16,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password = $_POST['password'] ?? '';
     $uid = (int)($_POST['id'] ?? 0);
 
-    if (!$username || !$email) { flash('error', 'Username & email wajib.'); redirect('users.php'); }
+    $back = $uid ? "users.php?action=edit&id=$uid" : 'users.php?action=create';
+    if (!$username || !$email) { flash('error', 'Username & email wajib.'); redirect($back); }
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) { flash('error', 'Format email tidak valid.'); redirect($back); }
 
     if ($uid) {
         $exists = findOne('users', fn($u) => ($u['username'] === $username || $u['email'] === $email) && (int)$u['id'] !== $uid);
         if ($exists) { flash('error', 'Username/email sudah dipakai.'); redirect("users.php?action=edit&id=$uid"); }
+        if (!findById('users', $uid)) { flash('error', 'User tidak ditemukan.'); redirect('users.php'); }
+        // Admin tidak boleh menurunkan perannya sendiri, agar tidak terkunci dari halaman admin.
+        if ($uid === (int)$user['id']) $role = 'admin';
         $fields = ['username' => $username, 'email' => $email, 'full_name' => $full_name, 'role' => $role, 'updated_at' => date('Y-m-d H:i:s')];
         if ($password) {
             if (strlen($password) < 6) { flash('error', 'Password min 6 karakter.'); redirect("users.php?action=edit&id=$uid"); }
@@ -45,6 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 if ($action === 'delete' && $id) {
+    requireCsrfGet('users.php');
     if ($id === (int)$user['id']) { flash('error', 'Tidak bisa hapus akun sendiri.'); redirect('users.php'); }
     $u = findById('users', $id);
     if ($u) {
@@ -55,14 +61,16 @@ if ($action === 'delete' && $id) {
     redirect('users.php');
 }
 
+// Cari data sebelum header dikirim, supaya redirect() masih bisa bekerja.
+$edit = null;
+if ($action === 'edit' && $id) {
+    $edit = findById('users', $id);
+    if (!$edit) { flash('error', 'User tidak ditemukan.'); redirect('users.php'); }
+}
+
 include __DIR__ . '/includes/header.php';
 
 if ($action === 'create' || $action === 'edit'):
-    $edit = null;
-    if ($action === 'edit' && $id) {
-        $edit = findById('users', $id);
-        if (!$edit) { flash('error', 'User tidak ditemukan.'); redirect('users.php'); }
-    }
 ?>
 <div class="card">
     <div class="card-header">
@@ -83,7 +91,7 @@ if ($action === 'create' || $action === 'edit'):
                 <div class="form-group"><label class="form-label">Full Name</label>
                     <input type="text" name="full_name" class="form-control" value="<?= e($edit['full_name'] ?? '') ?>"></div>
                 <div class="form-group"><label class="form-label">Role *</label>
-                    <select name="role" class="form-control">
+                    <select name="role" class="form-control" <?= $edit && (int)$edit['id'] === (int)$user['id'] ? 'disabled title="Tidak bisa mengubah peran akun sendiri"' : '' ?>>
                         <option value="editor" <?= ($edit['role'] ?? '') === 'editor' ? 'selected' : '' ?>>Editor</option>
                         <option value="admin" <?= ($edit['role'] ?? '') === 'admin' ? 'selected' : '' ?>>Admin</option>
                     </select></div>
@@ -111,9 +119,9 @@ usort($users, fn($a, $b) => strcmp($a['username'] ?? '', $b['username'] ?? ''));
             <tr>
                 <td>
                     <div style="display:flex;align-items:center;gap:10px">
-                        <div class="user-avatar" style="width:32px;height:32px;font-size:12px"><?= strtoupper(substr($u['full_name'] ?? $u['username'], 0, 1)) ?></div>
+                        <div class="user-avatar" style="width:32px;height:32px;font-size:12px"><?= e(mb_strtoupper(mb_substr(($u['full_name'] ?? '') ?: $u['username'], 0, 1))) ?></div>
                         <div>
-                            <div style="font-weight:600"><?= e($u['full_name'] ?? $u['username']) ?></div>
+                            <div style="font-weight:600"><?= e(($u['full_name'] ?? '') ?: $u['username']) ?></div>
                             <div style="font-size:12px;color:var(--text-muted)">@<?= e($u['username']) ?></div>
                         </div>
                     </div>
@@ -124,7 +132,7 @@ usort($users, fn($a, $b) => strcmp($a['username'] ?? '', $b['username'] ?? ''));
                 <td><div class="btn-group">
                     <a href="users.php?action=edit&id=<?= $u['id'] ?>" class="btn btn-sm btn-secondary btn-icon"><i class="fas fa-edit"></i></a>
                     <?php if ((int)$u['id'] !== (int)$user['id']): ?>
-                    <a href="users.php?action=delete&id=<?= $u['id'] ?>" class="btn btn-sm btn-danger btn-icon" data-confirm="Hapus user ini?"><i class="fas fa-trash"></i></a>
+                    <a href="users.php?action=delete&id=<?= $u['id'] ?>&<?= e(csrfQuery()) ?>" class="btn btn-sm btn-danger btn-icon" data-confirm="Hapus user ini?"><i class="fas fa-trash"></i></a>
                     <?php endif; ?>
                 </div></td>
             </tr>
