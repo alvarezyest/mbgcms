@@ -607,7 +607,7 @@ Jika memakai **XAMPP/Laragon**, buat virtual host (mis. `http://mbg.test`) yang 
 |---|---|
 | Nomor WhatsApp **form Hubungi Kami** (`6281313616756`) | `public/assets/contact-modal.js` (konstanta `WA` di baris atas) |
 | Nomor WhatsApp pemesanan produk & footer | `includes/functions.php`, cari `$whatsappNumber` / `whatsappNumber` |
-| Email kontak (`hello@vzytech.id`) | `includes/functions.php` (`publicCatalogFooter`) dan `public/home/index.html` |
+| Email kontak (`info@baladagenta.com`) | `includes/functions.php` (`publicCatalogFooter`) dan `public/home/index.html` |
 | Konten beranda (hero, layanan, testimoni, kontak) | `public/home/index.html` |
 | Warna & tampilan | `public/home/css/style.css` (variabel di `:root`) |
 | Logo | Ganti SVG di `public/assets/brand/` |

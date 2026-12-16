@@ -284,7 +284,7 @@ reg('accordion', 'Akordeon / FAQ', 'fa-list-check', 'Lanjutan',
   (s) => `<div class="mbg-acc">${(s.items || []).map((i, n) => `<details${s.open && n === 0 ? ' open' : ''}><summary>${esc(i.q)}</summary><p>${BR(i.a)}</p></details>`).join('')}</div>`, 'faq tanya jawab');
 
 reg('iconlist', 'Daftar Ikon', 'fa-list-ul', 'Lanjutan',
-  { items: [{ icon: 'fas fa-envelope', t: 'hello@vzytech.id' }, { icon: 'fas fa-phone', t: '+62 21 1234 5678' }, { icon: 'fas fa-location-dot', t: 'Jakarta, Indonesia' }], color: '' },
+  { items: [{ icon: 'fas fa-envelope', t: 'info@baladagenta.com' }, { icon: 'fas fa-phone', t: '+62 21 1234 5678' }, { icon: 'fas fa-location-dot', t: 'Jakarta, Indonesia' }], color: '' },
   [F.list('items', 'Item', [F.icon('icon', 'Ikon'), F.text('t', 'Teks')], { icon: 'fas fa-check', t: 'Item baru' }, { lbl: 't' }), F.color('color', 'Warna teks', { tab: 's' })],
   (s) => `<ul class="mbg-ilist" style="${st({ color: s.color })}">${(s.items || []).map(i => `<li><i class="${esc(i.icon)}"></i><span style="padding-top:4px">${esc(i.t)}</span></li>`).join('')}</ul>`, 'list kontak');
 
