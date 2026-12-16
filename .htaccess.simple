@@ -1,0 +1,7 @@
+# Versi minimal untuk hosting yang membatasi aturan .htaccess (gunakan jika .htaccess utama memberi 403/500).
+DirectoryIndex index.php index.html
+RewriteEngine On
+RewriteRule ^(database|config|includes)(/|$) - [F,L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [L]

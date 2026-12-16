@@ -1,0 +1,35 @@
+# PT MBG CMS — aturan Apache (setara dengan dev-router.php)
+Options -Indexes
+DirectoryIndex index.php index.html
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Folder sensitif, file tersembunyi, dan PHP di uploads/ tidak boleh diakses dari browser.
+    RewriteRule ^(database|config|includes)(/|$) - [F,L]
+    RewriteRule ^uploads/.*\.php$ - [F,L,NC]
+    RewriteRule (^|/)\.(?!well-known/) - [F,L]
+
+    # URL lama halaman statis -> URL bersih tanpa ekstensi
+    RewriteRule ^public/home/(index\.html)?$ / [R=301,L]
+    RewriteRule ^public/blog/([A-Za-z0-9_-]+)\.html$ /blog/$1 [R=301,L]
+    RewriteRule ^public/pages/home\.html$ / [R=301,L]
+    RewriteRule ^public/pages/([A-Za-z0-9_-]+)\.html$ /$1 [R=301,L]
+
+    # File dan folder yang ada disajikan langsung (admin/, aset, gambar).
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteCond %{REQUEST_URI} !^/$
+    RewriteRule ^ - [L]
+
+    # Sisanya (/, /tentang, /produk, /blog/judul, /xxx.php lama) -> front controller
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+<FilesMatch "\.(json|md|log|sh|sql)$">
+    Require all denied
+</FilesMatch>
+<FilesMatch "^(dev-router|fix-permissions)\.php$">
+    # fix-permissions.php hanya dipakai sekali saat instalasi; hapus lalu baris ini tidak berpengaruh.
+</FilesMatch>
